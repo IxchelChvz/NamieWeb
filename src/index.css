@@ -4,10 +4,19 @@
   --color-namie-crema: #faf7f2;
   --color-namie-rojo: #c8102e;
   --color-namie-rojo-claro: #ec3b4f;
-  --font-titulo: "Oswald";
+  --font-titulo: "Oswald", sans-serif;
   --font-texto: "Inter", sans-serif;
 }
 
-body {
-  margin: 0;
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-namie-crema);
+    color: var(--color-namie-negro);
+    font-family: var(--font-texto);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-titulo);
+    text-transform: uppercase;
+  }
 }
