@@ -1,7 +1,11 @@
 @import "tailwindcss";
 @theme {
-  --color-marca: #C8102E;
-  --color-crema: #F5F5DC;
+  --color-namie-negro: #0f0f0f;
+  --color-namie-crema: #faf7f2;
+  --color-namie-rojo: #c8102e;
+  --color-namie-rojo-claro: #ec3b4f;
+  --font-titulo: "Oswald";
+  --font-texto: "Inter", sans-serif;
 }
 
 body {
