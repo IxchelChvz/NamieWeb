@@ -24,7 +24,7 @@ export default function Navbar() {
                 Inicio
             </NavLink>
             <NavLink to="/menu" className="text-namie-crema hover:text-namie-rojo-claro">
-                Menú
+                Carta
             </NavLink>
         </div>
     </nav>
