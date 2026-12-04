@@ -5,9 +5,9 @@ export default function Layout() {
   return (
     <>
     <Navbar />
-    <main className="flex flex-col w-full">
-        <Outlet />
-    </main>
+      <main className="flex flex-col w-full">
+          <Outlet />
+      </main>
     </>
   )
 }
