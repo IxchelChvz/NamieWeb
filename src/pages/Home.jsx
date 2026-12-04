@@ -15,18 +15,7 @@ export default function Home() {
           </span>
         </div>
       </div>
-        <h1 className="text-4xl font-bold mb-4">
-         Menú
-        </h1>
-      <div className="flex gap-5">
-        <div className="border-2 border-grey-50 rounded-full p-1">Entrantes</div>
-        <div>Poke</div>
-        <div>Yakisoba</div>
-        <div>Bandejas Personalizadas</div>
-      </div>
-      <div>
-        <MenuList/>
-      </div>
+      <MenuList />
     </>
   )
 }
