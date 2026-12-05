@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 
@@ -8,8 +8,13 @@ import Navbar from './Navbar.jsx'
 export default function Layout() {
   // Lista de platos que hay en el carrito. Empieza vacía.
   // Cada plato guardado es el plato del menú + cuántos hay (cantidad).
-  const [items, setItems] = useState([])
-
+  const [items, setItems] = useState(() => {
+    const guardado = localStorage.getItem('carrito')
+    return guardado ? JSON.parse(guardado) : []
+  })
+  useEffect(() => {
+    localStorage.setItem('carrito', JSON.stringify(items))
+  }, [items])
   // Se llama al pulsar el + de un plato.
   function agregar(plato) {
     setItems((anteriores) => {
