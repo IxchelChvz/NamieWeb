@@ -1,4 +1,4 @@
-export default function DishCard({ item }) {
+export default function DishCard({ item, onAdd }) {
   const sinGluten = !item.alergenos.includes('gluten')
 
   return (
@@ -26,7 +26,7 @@ export default function DishCard({ item }) {
             <span className="text-xl font-bold text-namie-rojo">
                 {item.precio.toFixed(2)} €
             </span>
-            <button className="h-11 w-11 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90">
+            <button type="button" onClick={() => onAdd(item)} className="h-11 w-11 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90">
                 +
             </button>
         </div>

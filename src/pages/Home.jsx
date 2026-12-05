@@ -1,4 +1,5 @@
-import MenuList from '../components/MenuList'
+import Pedido from '../components/Pedido.jsx'
+
 export default function Home() {
   return (
     <>
@@ -7,7 +8,7 @@ export default function Home() {
           <span className="text-namie-crema">
             Sushi <span className="text-namie-rojo">auténtico</span>
           </span>
-          <span className="text-namie-crema font-titulo text-7xl md:text-7xl uppercase ">
+          <span className="text-namie-crema font-titulo text-5xl md:text-7xl uppercase ">
             Elaborado cada día, a tu mesa o a tu puerta
           </span>
           <span className="text-namie-crema font-texto text-[14px]">
@@ -15,7 +16,8 @@ export default function Home() {
           </span>
         </div>
       </div>
-      <MenuList />
+
+      <Pedido />
     </>
   )
 }

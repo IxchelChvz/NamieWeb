@@ -11,6 +11,7 @@ export const comida = [
     { id: 6, imagen: imagen, nombre: 'Nigiri de salmón', precio: 4.50, categoria: 'Nigiris', alergenos: ['pescado'], ingredientes: ['arroz', 'salmón'], unidades: 2 },
     { id: 7, imagen: imagen, nombre: 'Nigiri de atún', precio: 5.00, categoria: 'Nigiris', alergenos: ['pescado'], ingredientes: ['arroz', 'atún'], unidades: 2 },
     { id: 8, imagen: imagen, nombre: 'Mochi de matcha', precio: 3.50, categoria: 'Postres', alergenos: ['gluten', 'lácteos'], ingredientes: ['arroz glutinoso', 'té matcha'], unidades: 2 },
+    { id: 9, imagen: imagen, nombre: 'Sashimi de atún', precio: 9.00, categoria: 'Sashimis', alergenos: [], ingredientes: ['pescado crudo fileteado'], unidades: 4 }
 ]
 
 // Título grande y nota gris que salen encima de las tarjetas de cada categoría.
@@ -20,4 +21,5 @@ export const infoCategorias = {
     'Uramakis': { titulo: 'Uramakis', nota: '8 unidades por ración' },
     'Nigiris': { titulo: 'Nigiris', nota: '2 unidades por ración' },
     'Postres': { titulo: 'Postres', nota: 'El toque dulce' },
+    'Sashimis': {titulo: 'Sashimi', nota: '4 unidades por ración'}
 }

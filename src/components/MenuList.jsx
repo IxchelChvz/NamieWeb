@@ -7,7 +7,7 @@ import { comida, infoCategorias } from '../data/menu.js'
 // new Set(...) quita los repetidos y [... ] lo vuelve a convertir en lista.
 const categorias = [...new Set(comida.map((item) => item.categoria))]
 
-export default function MenuList() {
+export default function MenuList({ onAdd }) {
   // Guardamos qué categoría está elegida. null = ninguna (se ve toda la carta).
   const [activa, setActiva] = useState(null)
 
@@ -50,7 +50,7 @@ export default function MenuList() {
       {/* 3) Tarjetas de los platos de esa categoría */}
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {platos.map((item) => (
-          <DishCard key={item.id} item={item} />
+          <DishCard onAdd={onAdd} key={item.id} item={item} />
         ))}
       </div>
     </section>

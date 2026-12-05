@@ -20,3 +20,11 @@
     text-transform: uppercase;
   }
 }
+
+/* Barra para bajar de la lista del carrito.
+   scrollbar-color: primero el color de la barrita que se mueve, luego el del fondo.
+   Fondo = el mismo gris que bg-neutral-900. */
+.scroll-carrito {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-700) var(--color-neutral-900);
+}
