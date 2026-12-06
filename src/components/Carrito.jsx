@@ -1,20 +1,32 @@
 import { useState } from 'react'
-
-// Convierte un número en precio con coma: 23 -> "23,00 €"
-const euros = (n) => n.toFixed(2).replace('.', ',') + ' €'
+import { euros } from '../utils/euros.js'
 
 // Clases de los botones − y + (las dos iguales, así no las repetimos)
 const botonCantidad = 'flex h-8 w-8 items-center justify-center rounded-md border border-neutral-600 text-lg text-white hover:border-white'
 
-export default function Carrito({ items, onAdd, onRestar, onEliminar }) {
+export default function Carrito({ items, onAdd, onRestar, onEliminar, abierto, onCerrar }) {
     const [entrega, setEntrega] = useState('recogida')
     const totalProductos = items.reduce((t, i) => t + i.cantidad, 0)
     const subtotal = items.reduce((t, i) => t + i.precio * i.cantidad, 0)
     // De momento el envío no suma nada. Cuando sepas cuánto cuesta, se añade aquí.
     const total = subtotal
 
+    // En móvil: si está abierto ocupa casi toda la pantalla, dejando un margen alrededor (inset-5),
+    // y si no, está escondido (hidden).
+    // En ordenador (lg:...) siempre se ve como panel al lado de la carta, como antes.
+    const movil = abierto ? 'fixed inset-5 z-50 flex' : 'hidden'
+
     return (
-        <div className="bg-namie-negro text-namie-crema max-w-160 m-5 p-5 rounded-lg flex flex-col gap-4 lg:sticky lg:top-[88px] lg:mx-0 lg:w-90 lg:shrink-0 lg:max-h-[calc(100vh-104px)]">
+        <div className={`${movil} bg-namie-negro text-namie-crema p-5 rounded-lg flex-col gap-4 lg:flex lg:sticky lg:inset-auto lg:top-[88px] lg:z-auto lg:my-5 lg:w-90 lg:shrink-0 lg:max-h-[calc(100vh-104px)]`}>
+            {/* 0) Botón para volver a la carta: solo en móvil */}
+            <button
+                type="button"
+                onClick={onCerrar}
+                className="self-start text-sm text-gray-300 hover:text-white lg:hidden"
+            >
+                ← Volver a la carta
+            </button>
+
             {/* 1) Título + número de productos */}
             <div className="flex items-baseline justify-between">
                 <h3 className="text-2xl font-bold">Tu pedido</h3>
@@ -27,9 +39,9 @@ export default function Carrito({ items, onAdd, onRestar, onEliminar }) {
                 <button type="button" onClick={() => setEntrega('domicilio')} className={`rounded-sm py-2 ${entrega === 'domicilio' ? 'bg-white text-namie-negro' : 'text-white'}`}>A domicilio</button>
             </div>
 
-            {/* 3) Lista de platos: si son muchos, solo esta parte tiene barra para bajar.
-                En ordenador (lg) ocupa el hueco que sobre, para que el panel nunca sea más alto que la pantalla. */}
-            <div className="scroll-carrito flex max-h-72 min-h-0 flex-col overflow-y-auto pr-1 lg:max-h-none lg:flex-1">
+            {/* 3) Lista de platos: ocupa el hueco que sobre (flex-1) y, si son muchos,
+                solo esta parte tiene barra para bajar. Así el botón de pagar siempre se ve. */}
+            <div className="scroll-carrito flex min-h-0 flex-1 flex-col overflow-y-auto pr-1">
                 {items.length === 0 && (
                     <p className="py-4 text-sm text-gray-400">Tu carrito está vacío</p>
                 )}
