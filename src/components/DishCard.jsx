@@ -1,5 +1,7 @@
 export default function DishCard({ item, onAdd }) {
-  const sinGluten = !item.alergenos.includes('gluten')
+  // Solo decimos "Sin gluten" si conocemos los alérgenos del plato.
+  // alergenos: null = todavía no los sabemos, así que no ponemos la etiqueta.
+  const sinGluten = Array.isArray(item.alergenos) && !item.alergenos.includes('gluten')
 
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-black/5 bg-white shadow-sm">
@@ -12,6 +14,9 @@ export default function DishCard({ item, onAdd }) {
 
         <div className="flex flex-col gap-1 p-4">
             <h3 className="text-lg font-bold">{item.nombre}</h3>
+                {item.unidades && (
+                    <p className="text-xs text-gray-400">{item.unidades} {item.unidades === 1 ? 'unidad' : 'unidades'}</p>
+                )}
                 {item.ingredientes && (
                     <p className="text-sm text-gray-500">{item.ingredientes.join(', ')}</p>
                 )}
