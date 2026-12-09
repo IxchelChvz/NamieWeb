@@ -4,7 +4,7 @@ import { euros } from '../utils/euros.js'
 // Tarjeta de un plato.
 // En móvil: horizontal (foto pequeña a la izquierda, texto a la derecha).
 // Desde sm (tablet/ordenador): vertical, como antes (foto arriba, texto debajo).
-export default function DishCard({ item, onAdd }) {
+export default function DishCard({ item, alAnadir }) {
   // ¿Está abierta la foto en grande?
   const [verFoto, setVerFoto] = useState(false)
 
@@ -27,6 +27,7 @@ export default function DishCard({ item, onAdd }) {
   )
 
   return (
+    
     <div className="flex flex-row gap-3 overflow-hidden rounded-xl border border-black/5 bg-white p-3 shadow-sm sm:flex-col sm:gap-0 sm:p-0">
         {/* 1) Foto: es un botón para poder abrirla en grande */}
         <button
@@ -49,18 +50,18 @@ export default function DishCard({ item, onAdd }) {
                 {item.ingredientes && (
                     <p className="text-sm text-gray-500">{item.ingredientes.join(', ')}</p>
                 )}
-                {/* Etiquetas aquí SOLO desde sm (ordenador) */}
                 <div className="hidden flex-wrap gap-1 sm:flex">{etiquetas}</div>
+                {/* Etiquetas aquí SOLO desde sm (ordenador) */}
+                <div className="flex gap-1 sm:hidden">{etiquetas}</div>
             </div>
 
             {/* 3) Precio (+ etiquetas en móvil) y botón + */}
+                    {/* Etiquetas aquí SOLO en móvil */}
             <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:items-center sm:p-4 sm:pt-0">
                 <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xl font-bold text-namie-rojo">{euros(item.precio)}</span>
-                    {/* Etiquetas aquí SOLO en móvil */}
-                    <div className="flex gap-1 sm:hidden">{etiquetas}</div>
                 </div>
-                <button type="button" onClick={() => onAdd(item)} className="h-11 w-11 shrink-0 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90">
+                <button type="button" onClick={() => alAnadir(item)} className="h-11 w-11 shrink-0 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90">
                     +
                 </button>
             </div>

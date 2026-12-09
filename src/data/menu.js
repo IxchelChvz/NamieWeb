@@ -9,8 +9,8 @@ import imagen from '../assets/Namie-Sushi.jpg'
 export const comida = [
     // --- Entrantes ---
     { id: 1, imagen: imagen, nombre: 'Ensalada dinamita', precio: 6.00, categoria: 'Entrantes', alergenos: ['gluten', 'marisco'], ingredientes: ['surimi', 'wakame', 'mayonesa', 'salsa anguila'], unidades: null },
-    { id: 2, imagen: imagen, nombre: 'Gyozas de langostinos al vapor o fritas', precio: 9.99, categoria: 'Entrantes', alergenos: ['gluten', 'marisco'], ingredientes: ['masa de trigo', 'langostinos'], unidades: 7 },
-    { id: 3, imagen: imagen, nombre: 'Gyozas de pollo al vapor o fritas', precio: 9.99, categoria: 'Entrantes', alergenos: ['gluten'], ingredientes: ['masa de trigo', 'pollo'], unidades: 7 },
+    { id: 2, imagen: imagen, nombre: 'Gyozas de langostinos (al vapor o fritas)', precio: 9.99, categoria: 'Entrantes', alergenos: ['gluten', 'marisco'], ingredientes: ['masa de trigo', 'langostinos'], unidades: 7, opciones: ['vapor', 'fritas'] },
+    { id: 3, imagen: imagen, nombre: 'Gyozas de pollo (al vapor o fritas)', precio: 9.99, categoria: 'Entrantes', alergenos: ['gluten'], ingredientes: ['masa de trigo', 'pollo'], unidades: 7, opciones: ['vapor', 'fritas'] },
     { id: 4, imagen: imagen, nombre: 'Edamame', precio: 3.00, categoria: 'Entrantes', alergenos: null, ingredientes: null, unidades: null },
     { id: 5, imagen: imagen, nombre: 'Wakame', precio: 4.00, categoria: 'Entrantes', alergenos: null, ingredientes: null, unidades: null },
     { id: 6, imagen: imagen, nombre: 'Dim sum', precio: 4.00, categoria: 'Entrantes', alergenos: null, ingredientes: null, unidades: 3 },
@@ -26,10 +26,10 @@ export const comida = [
     { id: 16, imagen: imagen, nombre: 'Takoyaki', precio: 5.50, categoria: 'Entrantes', alergenos: null, ingredientes: null, unidades: null },
 
     // --- Poke ---
-    { id: 17, imagen: imagen, nombre: 'Poke salmón', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['salmón', '3 toppings a elegir'], unidades: null },
-    { id: 18, imagen: imagen, nombre: 'Poke atún', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['atún', '3 toppings a elegir'], unidades: null },
-    { id: 19, imagen: imagen, nombre: 'Poke pollo', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['pollo', '3 toppings a elegir'], unidades: null },
-    { id: 20, imagen: imagen, nombre: 'Poke gambas', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['gambas', '3 toppings a elegir'], unidades: null },
+    { id: 17, imagen: imagen, nombre: 'Poke salmón', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['salmón', '3 toppings a elegir'], unidades: null, esPoke: true },
+    { id: 18, imagen: imagen, nombre: 'Poke atún', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['atún', '3 toppings a elegir'], unidades: null, esPoke: true },
+    { id: 19, imagen: imagen, nombre: 'Poke pollo', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['pollo', '3 toppings a elegir'], unidades: null, esPoke: true },
+    { id: 20, imagen: imagen, nombre: 'Poke gambas', precio: 12.00, categoria: 'Poke', alergenos: null, ingredientes: ['gambas', '3 toppings a elegir'], unidades: null, picante: true, esPoke: true },
 
     // --- Yakisobas ---
     { id: 21, imagen: imagen, nombre: 'Yakisoba verduras', precio: 7.25, categoria: 'Yakisobas', alergenos: null, ingredientes: ['zanahoria', 'col', 'salsa oriental'], unidades: null },
@@ -145,7 +145,7 @@ export const comida = [
 // La clave ('Entrantes', 'Nigiri'...) tiene que ser igual que `categoria` en los platos.
 export const infoCategorias = {
     'Entrantes': { titulo: 'Entrantes', nota: 'Las unidades van en cada plato' },
-    'Poke': { titulo: 'Poke', nota: 'Arma tu poke bowl: un ingrediente y tres toppings. Toppings: wakame, cebolla morada, edamame, mango, cebolla frita, zanahoria, tomate cherry, aguacate, masago, maíz, pepino' },
+    'Poke': { titulo: 'Poke', nota: 'Arma tu poke bowl. Un ingrediente y tres toppings. Toppings: wakame, cebolla morada, edamame, mango, cebolla frita, zanahoria, tomate cherry, aguacate, masago, maíz, pepino' },
     'Yakisobas': { titulo: 'Yakisobas', nota: 'Fideos salteados' },
     'Hot dog sushi': { titulo: 'Hot dog sushi', nota: '1 unidad · Rollo tempura con queso crema' },
     'Tartar': { titulo: 'Tartar', nota: '1 unidad · Arroz con un ingrediente' },
@@ -162,3 +162,4 @@ export const infoCategorias = {
     'Postres': { titulo: 'Postres', nota: 'El toque dulce' },
     'Bebidas': { titulo: 'Bebidas', nota: 'Refrescos, agua y cerveza' }
 }
+export const TOPPINGS = ['wakame', 'cebolla morada', 'edamame', 'mango', 'cebolla frita', 'zanahoria', 'tomate cherry', 'aguacate', 'masago', 'maíz', 'pepino']

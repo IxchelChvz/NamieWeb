@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import DishCard from './DishCard.jsx'
 import Categorias from './Categorias.jsx'
-import { comida, infoCategorias } from '../data/menu.js'
+import OpcionesModal from './OpcionesModal.jsx'
+import { comida, infoCategorias, TOPPINGS } from '../data/menu.js'
 
 // Lista de categorías sin repetir, en el orden en que aparecen en el menú.
 // new Set(...) quita los repetidos y [... ] lo vuelve a convertir en lista.
@@ -10,7 +11,17 @@ const categorias = [...new Set(comida.map((item) => item.categoria))]
 export default function MenuList({ onAdd }) {
   // Guardamos qué categoría está elegida. null = ninguna (se ve toda la carta).
   const [activa, setActiva] = useState(null)
-
+  // Guardamos si se ha elegido o no un poke
+  const [pokeElegido, setPokeElegido] = useState(null)
+  // Guardamos el plato que tiene opciones (por ejemplo gyozas: vapor o fritas)
+  const [platoConOpciones, setPlatoConOpciones] = useState(null)
+  // Al pulsar +: si es poke abre los toppings, si tiene opciones abre las opciones,
+  // y si no, lo añade directamente al carrito.
+  function alAnadir(plato) {
+    if (plato.esPoke) setPokeElegido(plato)
+    else if (plato.opciones) setPlatoConOpciones(plato)
+    else onAdd(plato)
+  }
   // Si no hay categoría elegida, todos los platos. Si la hay, solo los de esa categoría.
   const platos = comida.filter((item) => !activa || item.categoria === activa)
 
@@ -50,9 +61,34 @@ export default function MenuList({ onAdd }) {
       {/* 3) Tarjetas de los platos de esa categoría */}
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {platos.map((item) => (
-          <DishCard onAdd={onAdd} key={item.id} item={item} />
+          <DishCard alAnadir={alAnadir} key={item.id} item={item} />
         ))}
       </div>
+      {/* Poke: la misma ventana, pero eligiendo 3 toppings.
+          El id lleva los toppings (ordenados) para que cada combinación sea una línea distinta en el carrito */}
+      <OpcionesModal
+        abierto={pokeElegido !== null}
+        titulo="Elige 3 toppings"
+        opciones={TOPPINGS}
+        max={3}
+        onCerrar={() => setPokeElegido(null)}
+        onConfirmar={(toppings) => {
+          onAdd({ ...pokeElegido, toppings, id: pokeElegido.id + '-' + toppings.join('-') })
+          setPokeElegido(null)
+        }}
+      />
+      {/* Gyozas (y cualquier plato con "opciones"): eliges una.
+          id distinto para cada opción: así "vapor" y "fritas" son dos líneas separadas en el carrito */}
+      <OpcionesModal
+        abierto={platoConOpciones !== null}
+        titulo={`${platoConOpciones?.nombre ?? ''}: elige una opción`}
+        opciones={platoConOpciones?.opciones}
+        onCerrar={() => setPlatoConOpciones(null)}
+        onConfirmar={([opcion]) => {
+          onAdd({ ...platoConOpciones, opcion, id: platoConOpciones.id + '-' + opcion })
+          setPlatoConOpciones(null)
+        }}
+      />
     </section>
   )
 }

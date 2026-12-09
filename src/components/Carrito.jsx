@@ -49,6 +49,9 @@ export default function Carrito({ items, onAdd, onRestar, onEliminar, abierto, o
                     <div className="flex items-center justify-between gap-3 border-b border-neutral-800 py-3" key={i.id}>
                         <div className="min-w-0">
                             <p className="font-bold">{i.nombre}</p>
+                            {/* Solo sale si el plato tiene toppings (poke) u opción (gyozas) */}
+                            {i.toppings && <p className="text-xs">({i.toppings.join(', ')})</p>}
+                            {i.opcion && <p className="text-xs">({i.opcion})</p>}
                             <p className="text-xs text-gray-400">{euros(i.precio)} / ración</p>
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
