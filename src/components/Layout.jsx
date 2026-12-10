@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
+import Footer from './Footer.jsx'
 
 // Layout envuelve TODAS las páginas (Navbar arriba y la página dentro de <Outlet />).
 // Por eso el carrito vive aquí: al cambiar de página, Layout no se borra
@@ -54,6 +55,7 @@ export default function Layout() {
           {/* context = lo que le pasamos a las páginas. Pedido.jsx lo recoge con useOutletContext() */}
           <Outlet context={{ items, agregar, restar, eliminar }} />
       </main>
+    <Footer />
     </>
   )
 }
