@@ -12,11 +12,17 @@ export default function DishCard({ item, alAnadir }) {
   // alergenos: null = todavía no los sabemos, así que no ponemos la etiqueta.
   const sinGluten = Array.isArray(item.alergenos) && !item.alergenos.includes('gluten')
 
+  // Platos que solo se venden un día (pintxo pote: solo jueves). getDay(): 0 = domingo ... 4 = jueves
+  const noDisponible = item.soloJueves && new Date().getDay() !== 4
+
   // Etiquetas pequeñas del plato. Las guardamos en una variable porque
   // en móvil van al lado del precio y en ordenador debajo del texto.
   // Para que salga "Picante", pon picante: true en el plato dentro de menu.js.
   const etiquetas = (
     <>
+      {item.soloJueves && (
+        <span className="w-fit rounded-md bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Solo jueves</span>
+      )}
       {item.picante && (
         <span className="w-fit rounded-md bg-red-100 px-2 py-0.5 text-xs text-namie-rojo">Picante</span>
       )}
@@ -61,7 +67,9 @@ export default function DishCard({ item, alAnadir }) {
                 <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xl font-bold text-namie-rojo">{euros(item.precio)}</span>
                 </div>
-                <button type="button" onClick={() => alAnadir(item)} className="h-11 w-11 shrink-0 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90">
+                <button type="button" onClick={() => alAnadir(item)} disabled={noDisponible}
+                    title={noDisponible ? 'Solo se puede pedir los jueves' : undefined}
+                    className="h-11 w-11 shrink-0 rounded-lg bg-namie-rojo text-2xl text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30">
                     +
                 </button>
             </div>

@@ -17,7 +17,7 @@ export default function Carrito({ items, onAdd, onRestar, onEliminar, abierto, o
     const movil = abierto ? 'fixed inset-5 z-50 flex' : 'hidden'
 
     return (
-        <div className={`${movil} bg-namie-negro text-namie-crema p-5 rounded-lg flex-col gap-4 lg:flex lg:sticky lg:inset-auto lg:top-[88px] lg:z-auto lg:my-5 lg:w-90 lg:shrink-0 lg:max-h-[calc(100vh-104px)]`}>
+        <div className={`${movil} bg-namie-negro text-namie-crema p-5 rounded-lg flex-col gap-4 lg:flex lg:sticky lg:inset-auto lg:top-22 lg:z-auto lg:my-5 lg:w-90 lg:shrink-0 lg:max-h-[calc(100vh-104px)]`}>
             {/* 0) Botón para volver a la carta: solo en móvil */}
             <button
                 type="button"

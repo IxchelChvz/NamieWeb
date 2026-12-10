@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 
@@ -31,7 +31,11 @@ export default function Layout() {
       return [...anteriores, { ...plato, cantidad: 1 }]
     })
   }
-
+  //Sirve para que la pagina inicie arriba del todo
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   // Se llama al pulsar el − en el carrito.
   function restar(id) {
     setItems((anteriores) =>
@@ -49,13 +53,13 @@ export default function Layout() {
   }
 
   return (
-    <>
-    <Navbar />
-      <main className="flex flex-col w-full">
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 w-full">
           {/* context = lo que le pasamos a las páginas. Pedido.jsx lo recoge con useOutletContext() */}
           <Outlet context={{ items, agregar, restar, eliminar }} />
       </main>
-    <Footer />
-    </>
+      <Footer />
+    </div>
   )
 }

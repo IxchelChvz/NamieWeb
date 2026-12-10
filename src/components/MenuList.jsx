@@ -77,15 +77,20 @@ export default function MenuList({ onAdd }) {
           setPokeElegido(null)
         }}
       />
-      {/* Gyozas (y cualquier plato con "opciones"): eliges una.
-          id distinto para cada opción: así "vapor" y "fritas" son dos líneas separadas en el carrito */}
+      {/* Gyozas, nigiri (normal o flambeado) y cualquier plato con "opciones": eliges una.
+          id distinto para cada opción: así "vapor" y "fritas" son dos líneas separadas en el carrito.
+          Si la opción tiene un extra (flambeado +0,20), se suma al precio. */}
       <OpcionesModal
         abierto={platoConOpciones !== null}
         titulo={`${platoConOpciones?.nombre ?? ''}: elige una opción`}
         opciones={platoConOpciones?.opciones}
+        extras={platoConOpciones?.extras}
         onCerrar={() => setPlatoConOpciones(null)}
         onConfirmar={([opcion]) => {
-          onAdd({ ...platoConOpciones, opcion, id: platoConOpciones.id + '-' + opcion })
+          const extra = platoConOpciones.extras?.[opcion] ?? 0
+          // Math.round(... * 100) / 100 evita cosas raras como 4.1899999 al sumar decimales
+          const precio = Math.round((platoConOpciones.precio + extra) * 100) / 100
+          onAdd({ ...platoConOpciones, opcion, precio, id: platoConOpciones.id + '-' + opcion })
           setPlatoConOpciones(null)
         }}
       />
