@@ -42,11 +42,16 @@ export default function Footer() {
                     {/* Zona de horarios */}
                     <div className="text-sm lg:border-l lg:border-white/10 lg:pl-8 border-t border-white/10 pt-6 lg:border-t-0">
                         <h3 className="font-titulo text-white tracking-wide uppercase mb-2">Horario</h3>
-                        <ul className="space-y-1">
-                            <li className="flex justify-between gap-4"><span>Lunes</span><span>14:30-16:30 / 19:00-21:40</span></li>
-                            <li className="flex justify-between gap-4"><span>Martes</span><span className="text-namie-rojo-claro">Cerrado</span></li>
-                            <li className="flex justify-between gap-4"><span>Miér. a Dom.</span><span>14:30-16:30 / 19:00-21:40</span></li>
-                        </ul>
+                        {/* Tabla de 2 columnas: el día a la izquierda (ancho fijo) y las horas a la derecha.
+                            Cada turno va en su propia línea y no se parte (whitespace-nowrap). */}
+                        <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2">
+                            <dt className="text-white">Lunes</dt>
+                            <dd className="whitespace-nowrap">14:30 – 16:30<br />19:00 – 21:40</dd>
+                            <dt className="text-white">Martes</dt>
+                            <dd className="text-namie-rojo-claro">Cerrado</dd>
+                            <dt className="text-white">Miér. a Dom.</dt>
+                            <dd className="whitespace-nowrap">14:30 – 16:30<br />19:00 – 21:40</dd>
+                        </dl>
                     </div>
                     {/* Zona de mapa */}
                     <div className="text-sm lg:border-l lg:border-white/10 lg:pl-8 border-t border-white/10 pt-6 lg:border-t-0">

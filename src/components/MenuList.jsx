@@ -68,7 +68,9 @@ export default function MenuList({ onAdd }) {
           El id lleva los toppings (ordenados) para que cada combinación sea una línea distinta en el carrito */}
       <OpcionesModal
         abierto={pokeElegido !== null}
-        titulo="Elige 3 toppings"
+        titulo={pokeElegido?.nombre ?? ''}
+        subtitulo="Elige 3 toppings"
+        precio={pokeElegido?.precio}
         opciones={TOPPINGS}
         max={3}
         onCerrar={() => setPokeElegido(null)}
@@ -82,7 +84,9 @@ export default function MenuList({ onAdd }) {
           Si la opción tiene un extra (flambeado +0,20), se suma al precio. */}
       <OpcionesModal
         abierto={platoConOpciones !== null}
-        titulo={`${platoConOpciones?.nombre ?? ''}: elige una opción`}
+        titulo={platoConOpciones?.nombre ?? ''}
+        subtitulo="Elige una opción"
+        precio={platoConOpciones?.precio}
         opciones={platoConOpciones?.opciones}
         extras={platoConOpciones?.extras}
         onCerrar={() => setPlatoConOpciones(null)}
